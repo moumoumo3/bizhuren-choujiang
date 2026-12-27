@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
-<title>扫码抽奖</title>
+<title>抽奖</title>
 <style>
 :root{
   color-scheme:dark;
@@ -40,42 +40,25 @@ body{
 }
 .btn:active{transform:translateY(1px) scale(.99)}
 .btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;filter:saturate(.6)}
-.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:none}
 .btn.lg{font-size:18px;padding:16px 26px}
 .btn.xl{font-size:22px;padding:20px 46px;border-radius:20px}
-.btn.sm{font-size:13px;padding:8px 12px;border-radius:12px}
 .btn.block{width:100%}
 
 .screen{max-width:1080px;margin:0 auto;padding:20px 22px 48px}
 #host.screen{display:flex;flex-direction:column;min-height:100vh}
 #host > .panel{margin-top:auto;margin-bottom:auto;width:100%}
 #join.screen{max-width:520px;padding:22px 16px 48px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}
-.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:.02em}
-.brand .logo{font-size:26px;filter:drop-shadow(0 4px 10px rgba(255,209,102,.5))}
-.tag{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
-.meta{display:flex;align-items:center;gap:10px}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 11px;font-size:12px;color:var(--muted);white-space:nowrap}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex:none}
-.pill.on .dot{background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
-.pill.off .dot{background:var(--red)}
+.iconbtn{position:fixed;top:14px;right:16px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:18px;cursor:pointer;display:grid;place-items:center;z-index:5;font-family:inherit}
 
 .panel{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 90px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
-.panel.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
-.idle-title{margin:10px 0 0;font-size:clamp(34px,6.4vh,54px);line-height:1.15;letter-spacing:.02em;font-weight:900}
-.gold{color:var(--gold);text-shadow:0 8px 34px rgba(255,209,102,.35)}
-.idle-sub{margin:0;color:var(--muted);font-size:17px;max-width:640px;line-height:1.7}
-.idle-sub b{color:var(--text)}
-.hint{color:var(--muted);font-size:13px;margin:0}
-.warn{margin:6px 0 0;color:#ffd9a0;background:rgba(255,183,71,.12);border:1px solid rgba(255,183,71,.35);padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.6;max-width:680px}
+.panel.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.title{margin:6px 0 0;font-size:clamp(40px,8vh,72px);line-height:1.1;letter-spacing:.06em;font-weight:900;color:var(--gold);text-shadow:0 10px 40px rgba(255,209,102,.3)}
 
 .run-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
 @media (max-width:820px){.run-grid{grid-template-columns:1fr;gap:22px}}
-.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
-.qr-card{position:relative;background:#fff;padding:14px;border-radius:22px;box-shadow:0 26px 70px rgba(0,0,0,.45);width:min(52vh,460px);max-width:100%}
+.qr-card{position:relative;background:#fff;padding:14px;border-radius:22px;box-shadow:0 26px 70px rgba(0,0,0,.45);width:min(56vh,520px);max-width:100%;margin:0 auto}
 .qr-card canvas{display:block;width:100%;aspect-ratio:1/1;height:auto}
 .qr-mask{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,15,30,.84);border-radius:22px;font-weight:800;font-size:22px;letter-spacing:.12em}
-.url{font-size:11px;color:var(--muted);word-break:break-all;text-align:center;max-width:360px;line-height:1.5;opacity:.85}
 .run-info{display:flex;flex-direction:column;gap:14px;min-width:0}
 .cd{display:flex;align-items:baseline;gap:10px}
 .sec{font-size:clamp(58px,13vh,104px);font-weight:900;line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 10px 40px rgba(255,209,102,.25)}
@@ -84,16 +67,13 @@ body{
 .bar-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ffd166);transition:width .12s linear}
 .stat{font-size:18px;color:var(--muted)}
 .stat b{color:var(--gold);font-size:26px;margin:0 2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:31vh;overflow:auto;padding:2px}
-.chip{font-size:13px;padding:7px 11px;border-radius:999px;background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.4);white-space:nowrap}
 
-.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:54px 10px;color:var(--muted);font-size:16px}
-.spinner{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--gold);animation:spin .9s linear infinite}
+.loading{display:flex;align-items:center;justify-content:center;padding:54px 10px}
+.spinner{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--gold);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.roll{display:flex;flex-direction:column;align-items:center;gap:12px}
-.roll-tip{color:var(--muted);letter-spacing:.2em;font-size:14px}
-.roll-name{font-size:clamp(34px,7vh,64px);font-weight:900;color:var(--gold);min-height:1.2em}
+.roll{min-height:1.2em;display:grid;place-items:center}
+.roll-name{font-size:clamp(34px,7vh,64px);font-weight:900;color:var(--gold)}
 .winner{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
 .win-tip{font-size:clamp(20px,3.4vh,28px);font-weight:800;letter-spacing:.06em;color:var(--gold)}
 .win-box{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:100%}
@@ -105,20 +85,18 @@ body{
 @keyframes pop{0%{transform:scale(.86);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 
 .jcard{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:28px;padding:24px 20px;box-shadow:0 30px 90px rgba(0,0,0,.4);backdrop-filter:blur(10px)}
-.jhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}
+.jhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px}
 .jtitle{font-size:24px;font-weight:800;letter-spacing:.02em}
-.jsub{color:var(--muted);font-size:13px;margin-top:4px}
-.jtime{display:flex;align-items:baseline;gap:8px;margin:4px 0 18px;color:var(--muted);font-size:14px}
-.jtime b{font-size:44px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.jtime{color:var(--muted);font-size:13px;white-space:nowrap}
+.jtime b{font-size:22px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
 .fld{display:block;margin:0 0 16px;font-size:13px;color:var(--muted);font-weight:600}
-.fld select,.fld input{width:100%;margin-top:8px;padding:15px 14px;font-size:17px;font-family:inherit;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:15px;outline:none;appearance:none;-webkit-appearance:none}
-.fld select:focus,.fld input:focus{border-color:rgba(255,209,102,.75);box-shadow:0 0 0 4px rgba(255,209,102,.13)}
-.fld select{padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,#a9b2d0 50%),linear-gradient(135deg,#a9b2d0 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.fld input{width:100%;margin-top:8px;padding:15px 14px;font-size:17px;font-family:inherit;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:15px;outline:none;appearance:none;-webkit-appearance:none}
+.fld input:focus{border-color:rgba(255,209,102,.75);box-shadow:0 0 0 4px rgba(255,209,102,.13)}
+.fld input::placeholder{color:rgba(169,178,208,.55)}
 .jerr{margin:-4px 0 14px;color:#ffb4b4;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.4);padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5}
-.jstate{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px 6px}
+.jstate{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:24px 6px}
 .tick{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;color:#06281c;background:linear-gradient(135deg,#6ee7b7,#34d399);box-shadow:0 16px 40px rgba(52,211,153,.3);animation:pop .4s cubic-bezier(.2,1.4,.3,1) both}
 .st-title{font-size:21px;font-weight:800;margin-top:6px}
-.st-sub{color:var(--muted);font-size:14px;line-height:1.6}
 .jresult{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
 .jres-title{color:var(--muted);font-size:13px;letter-spacing:.14em}
 .jres-card{width:100%;padding:18px;border-radius:20px;background:linear-gradient(180deg,rgba(255,209,102,.16),rgba(139,92,246,.14));border:1px solid rgba(255,209,102,.45);text-align:center}
@@ -126,8 +104,6 @@ body{
 .jres-sub{color:var(--muted);font-size:14px;margin-top:6px}
 .jres-card.mine{border-color:rgba(52,211,153,.6)}
 .jres-empty{font-size:20px;color:var(--muted);font-weight:700}
-.jres-foot{color:var(--muted);font-size:12px}
-.jfoot{margin-top:18px;color:rgba(169,178,208,.75);font-size:12px;text-align:center;line-height:1.6}
 
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(20,26,54,.96);border:1px solid var(--line);color:var(--text);padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:86vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -139,51 +115,34 @@ body{
 <body>
 
 <div id="host" class="screen" hidden>
-  <header class="topbar">
-    <div class="brand"><span class="logo">🎁</span><span id="hTitle">扫码抽奖</span><span class="tag">主持端</span></div>
-    <div class="meta">
-      <span id="hConn" class="pill"><i class="dot"></i><span>未连接</span></span>
-      <button id="hFull" class="btn ghost sm" type="button">全屏</button>
-    </div>
-  </header>
+  <button id="hFull" class="iconbtn" type="button" title="全屏" aria-label="全屏">⛶</button>
 
   <section id="hIdle" class="panel center" hidden>
-    <h1 class="idle-title">限时 <span class="gold"><span id="hIdleSec">60</span></span> 秒 · 班主任抽奖</h1>
-    <p class="idle-sub">点击开始后大屏出现二维码，<b><span id="hIdleSec2">60</span> 秒</b>内扫码登记，时间到立即揭晓，<b>1 位班主任</b>中奖。</p>
+    <h1 class="title">抽奖</h1>
     <button id="hStart" class="btn primary xl" type="button">开始抽奖</button>
-    <p class="hint">参与者需选择班级并填写班主任姓名；每个“班级 + 班主任”只占一个签，多人重复登记不会增加中签机会；信息与名单不匹配则无法参与。</p>
-    <p id="hFileWarn" class="warn" hidden>当前是以本地文件（file://）方式打开的，二维码里的地址手机无法访问。<br>请把本文件放到一个可访问的网址（校园服务器 / 任意静态托管）后再打开本页，或在代码顶部的 CONFIG.PUBLIC_URL 里填上部署后的完整网址。</p>
   </section>
 
   <section id="hRun" class="panel" hidden>
-    <div id="hRunLoading" class="loading"><span class="spinner"></span><span>正在连接中转服务器…</span></div>
+    <div id="hRunLoading" class="loading"><span class="spinner"></span></div>
     <div id="hRunMain" class="run-grid" hidden>
-      <div class="qr-wrap">
-        <div class="qr-card">
-          <canvas id="hQr"></canvas>
-          <div id="hQrMask" class="qr-mask" hidden><span>已截止</span></div>
-        </div>
-        <div id="hJoinUrl" class="url"></div>
-        <button id="hCopy" class="btn ghost sm" type="button">复制登记链接</button>
+      <div class="qr-card">
+        <canvas id="hQr"></canvas>
+        <div id="hQrMask" class="qr-mask" hidden><span>已截止</span></div>
       </div>
       <div class="run-info">
-        <div class="cd"><span id="hSec" class="sec">60</span><span class="sec-unit">秒后揭晓</span></div>
+        <div class="cd"><span id="hSec" class="sec">90</span><span class="sec-unit">秒后开奖</span></div>
         <div class="bar"><div id="hBar" class="bar-fill"></div></div>
-        <div class="stat">已登记 <b id="hCount">0</b> 个签</div>
-        <div id="hList" class="chips"></div>
+        <div class="stat">已登记 <b id="hCount">0</b> 人</div>
       </div>
     </div>
   </section>
 
   <section id="hReveal" class="panel center" hidden>
-    <div id="hRoll" class="roll" hidden>
-      <div class="roll-tip">揭晓中</div>
-      <div id="hRollName" class="roll-name">—</div>
-    </div>
+    <div id="hRoll" class="roll" hidden><div id="hRollName" class="roll-name">—</div></div>
     <div id="hWinner" class="winner" hidden>
-      <div class="win-tip">🎉 中奖班主任</div>
+      <div class="win-tip">中奖结果</div>
       <div id="hWinBox" class="win-box"></div>
-      <div class="win-total">本轮共 <b id="hTotal">0</b> 位班主任参与</div>
+      <div class="win-total">本轮共 <b id="hTotal">0</b> 人参与</div>
     </div>
     <button id="hAgain" class="btn primary lg" type="button" hidden>再来一轮</button>
   </section>
@@ -192,45 +151,35 @@ body{
 <div id="join" class="screen" hidden>
   <div class="jcard">
     <div class="jhead">
-      <div>
-        <div class="jtitle">参与抽奖</div>
-        <div id="jSub" class="jsub">扫码登记</div>
-      </div>
-      <span id="jConn" class="pill"><i class="dot"></i><span>连接中</span></span>
+      <div class="jtitle">参与抽奖</div>
+      <div id="jTimer" class="jtime">剩余 <b id="jTimeVal">--</b> 秒</div>
     </div>
-
-    <div id="jTimer" class="jtime">剩余 <b id="jTimeVal">--</b> 秒</div>
 
     <form id="jForm" class="jform" novalidate>
       <label class="fld" for="jCls">班级
-        <select id="jCls"><option value="">请选择班级</option></select>
+        <input id="jCls" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="填写班级数字" autocomplete="off">
       </label>
-      <label class="fld" for="jTeacher">班主任姓名
-        <input id="jTeacher" type="text" placeholder="填写班主任的姓名" autocomplete="off" maxlength="20">
+      <label class="fld" for="jName">名字
+        <input id="jName" type="text" maxlength="20" placeholder="填写名字" autocomplete="off">
       </label>
       <div id="jErr" class="jerr" hidden></div>
-      <button id="jBtn" class="btn primary block lg" type="submit">提交登记，参与抽奖</button>
+      <button id="jBtn" class="btn primary block lg" type="submit">登记</button>
     </form>
 
     <div id="jOk" class="jstate" hidden>
       <div class="tick">✓</div>
       <div class="st-title">登记成功</div>
-      <div id="jOkSub" class="st-sub">请等待大屏揭晓中奖结果</div>
     </div>
 
     <div id="jClosed" class="jstate" hidden>
-      <div class="st-title">本轮已截止</div>
-      <div class="st-sub">请重新扫描大屏上新一轮的二维码</div>
+      <div class="st-title">已截止</div>
     </div>
 
     <div id="jResult" class="jresult" hidden></div>
 
     <div id="jInvalid" class="jstate" hidden>
       <div class="st-title">二维码无效</div>
-      <div class="st-sub">请重新扫描大屏上的二维码</div>
     </div>
-
-    <div id="jFoot" class="jfoot">每台设备每轮限登记一次 · 同一位班主任只占一个签</div>
   </div>
 </div>
 
@@ -2737,44 +2686,89 @@ var qrcode = function() {
 (function () {
   'use strict';
 
-  /* ===================== ① 配置区：按实际情况修改 ===================== */
+  /* ===================== 配置区 ===================== */
 
-  // 【鉴权名单】班级 => 该班班主任（可填多个）。参与者必须选对班级、填对班主任姓名才能登记。
-  // 抽奖对象是“班主任”：每个“班级 + 班主任”只占一个签，
-  // 同一对信息被多次扫码/登记也只算一个签，不会因为多扫而多一次机会。
-  // 下面为示例数据，请替换成你自己的班级与班主任。
+  // 抽奖名单（班主任）：班级数字 => 班主任姓名，共 56 人（来自 2027抽奖名单.xlsx 的“高二/高三/高一班主任”三张表）
   var WHITELIST = {
-    '高二(1)班': ['王芳'],
-    '高二(2)班': ['李军'],
-    '高二(3)班': ['张敏'],
-    '高二(4)班': ['刘洋'],
-    '高二(5)班': ['陈静'],
-    '高二(6)班': ['杨帆'],
-    '高二(7)班': ['赵磊'],
-    '高二(8)班': ['周敏']
+    '2401': '杨福华',
+    '2402': '何光照',
+    '2403': '雷真民',
+    '2404': '蒋业腾',
+    '2405': '蒋振武',
+    '2406': '管玉良',
+    '2407': '吴翔',
+    '2408': '罗仁方',
+    '2409': '袁尧',
+    '2410': '伍剑兰',
+    '2411': '刘长久',
+    '2412': '曾宜春',
+    '2413': '徐秀娟',
+    '2414': '肖鹰',
+    '2415': '唐小伟',
+    '2416': '谢佳灵',
+    '2417': '刘坤',
+    '2418': '周倩',
+    '2419': '黎金叶',
+    '2420': '夏豪杰',
+    '2501': '刘斐',
+    '2502': '赵米纳',
+    '2503': '颜小龙',
+    '2504': '杨帆',
+    '2505': '尹凡',
+    '2506': '毛海萍',
+    '2507': '李志',
+    '2508': '陈清明',
+    '2509': '蒋宁',
+    '2510': '孟庆蕾',
+    '2511': '王倩',
+    '2512': '毛文秀',
+    '2513': '张若连',
+    '2514': '唐海雄',
+    '2515': '唐佳慧',
+    '2516': '杨潇',
+    '2517': '袁康',
+    '2518': '马顺聪',
+    '2601': '吕数子',
+    '2602': '蒋大春',
+    '2603': '徐峰',
+    '2604': '刘新瑞',
+    '2605': '黎永健',
+    '2606': '周路军',
+    '2607': '张阿豪',
+    '2608': '屈缨婷',
+    '2609': '郭自新',
+    '2610': '赵小林',
+    '2611': '刘义华',
+    '2612': '阮林漪',
+    '2613': '杨章超',
+    '2614': '彭俊杰',
+    '2615': '何军',
+    '2616': '刘建红',
+    '2617': '戴雨洁',
+    '2618': '张志强'
   };
+  var WHITELIST_COUNT = 56;
 
   var CONFIG = {
-    TITLE: '扫码抽奖',
-    ROUND_MS: 60 * 1000,      // 二维码有效期：60 秒（1 分钟）
+    TITLE: '抽奖',
+    ROUND_MS: 90 * 1000,      // 二维码有效期：90 秒
     GRACE_MS: 900,            // 截止后给在途消息的余量（毫秒）
-    WINNER_COUNT: 1,          // 中奖班主任人数（默认 1）
+    WINNER_COUNT: 1,          // 中奖人数
     // 中转服务器（MQTT over WebSocket）。主持人和所有手机必须能访问同一台。
     BROKERS: [
       'wss://broker.emqx.io:8084/mqtt',
       'wss://broker.emqx.io:8083/mqtt'
     ],
-    // 如换成需要账号密码的自建 MQTT 服务器，在这里填；公共服务器留空即可。
+    // 换成需要账号密码的自建 MQTT 服务器时填写；公共服务器留空。
     MQTT_USER: '',
     MQTT_PASS: '',
-    TOPIC_PREFIX: 'wl-lottery', // 主题前缀，可改成自己的词
-    PUBLIC_URL: ''              // 部署后的完整网址（例如 https://xxx.edu.cn/lottery.html）；本地文件打开时必须填
+    TOPIC_PREFIX: 'wl-lottery',
+    PUBLIC_URL: ''
   };
 
-  /* ===================== ② 工具函数 ===================== */
+  /* ===================== 工具函数 ===================== */
 
   function byId(id) { return document.getElementById(id); }
-  function $(sel, root) { return (root || document).querySelector(sel); }
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var HEX = '0123456789abcdef';
   var IDCHAR = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -2799,23 +2793,22 @@ var qrcode = function() {
     } while (x >= limit);
     return x % n;
   }
-  function normClass(s) { return String(s == null ? '' : s).replace(/\s+/g, '').replace(/（/g, '(').replace(/）/g, ')'); }
-  function normPlain(s) { return String(s == null ? '' : s).replace(/\s+/g, ''); }
-  function normName(s) { return normPlain(s).replace(/老师$/, ''); }
-  function pairKey(cls, teacher) { return normClass(cls) + '|' + normName(teacher); }
+  function normClass(v) {
+    var s = String(v == null ? '' : v).replace(/[\s\u3000]+/g, '');
+    s = s.replace(/[０-９]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/班$/, '');
+    return s;
+  }
+  function normName(v) { return String(v == null ? '' : v).replace(/[\s\u3000]+/g, '').replace(/老师$/, ''); }
+  function pairKey(cls, name) { return cls + '|' + name; }
 
-  // 校验“班级 + 班主任”，通过返回规范化的条目，否则返回 null
-  function resolveEntry(cls, teacher) {
-    var key = null, k;
-    for (k in WHITELIST) {
-      if (Object.prototype.hasOwnProperty.call(WHITELIST, k) && normClass(k) === normClass(cls)) { key = k; break; }
-    }
-    if (!key) return null;
-    var t = normName(teacher);
-    var found = null;
-    (WHITELIST[key] || []).forEach(function (n) { if (normName(n) === t) found = n; });
-    if (!found) return null;
-    return { cls: key, teacher: found };
+  // 校验“班级 + 名字”，与名单一致返回规范条目，否则返回 null
+  function resolveEntry(cls, name) {
+    var c = normClass(cls), n = normName(name);
+    if (!/^\d{4}$/.test(c)) return null;
+    if (!Object.prototype.hasOwnProperty.call(WHITELIST, c)) return null;
+    if (normName(WHITELIST[c]) !== n) return null;
+    return { cls: c, name: WHITELIST[c] };
   }
 
   function getUid() {
@@ -2842,15 +2835,6 @@ var qrcode = function() {
     return { mode: 'host', params: new URLSearchParams('') };
   }
 
-  function setPill(el, state, text) {
-    if (!el) return;
-    el.classList.remove('on', 'off');
-    if (state === 'online') el.classList.add('on');
-    else if (state === 'offline') el.classList.add('off');
-    var s = el.querySelector('span');
-    if (s) s.textContent = text;
-  }
-
   var toastTimer = null;
   function toast(msg) {
     var el = byId('toast');
@@ -2861,7 +2845,6 @@ var qrcode = function() {
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
   }
 
-  // 连接 MQTT；resolve 首次连接成功后的实例（之后断线会自动重连）
   function mqttConnect(url, clientId, handlers) {
     return new Promise(function (resolve, reject) {
       var settled = false;
@@ -2883,7 +2866,7 @@ var qrcode = function() {
         if (!settled) {
           settled = true;
           try { m.close(); } catch (e) {}
-          reject(new Error('连接超时'));
+          reject(new Error('timeout'));
         }
       }, 7000);
       m.connect();
@@ -2908,18 +2891,18 @@ var qrcode = function() {
     }
   }
 
-  /* ===================== ③ 主持端 ===================== */
+  /* ===================== 主持端 ===================== */
 
-  var HOST_STORE = 'wl_host_round_v1';
+  var HOST_STORE = 'wl_host_round_v2';
   var host = {
-    phase: 'idle',          // idle | connecting | running | revealing | done
+    phase: 'idle',
     room: '',
     startAt: 0, deadline: 0, closesAt: 0,
     entries: [], pairs: Object.create(null), winners: [],
     brokerIdx: 0,
     mqtt: null, topic: '',
     lastStateAt: 0,
-    tick: null, rollTimer: null
+    tick: null, rollTimer: null, resultTimer: null
   };
 
   function showHostPanels(ids) {
@@ -2951,7 +2934,7 @@ var qrcode = function() {
       host.closesAt = Number(o.closesAt) || 0;
       host.entries = Array.isArray(o.entries) ? o.entries : [];
       host.pairs = Object.create(null);
-      host.entries.forEach(function (e) { host.pairs[pairKey(e.cls, e.teacher)] = 1; });
+      host.entries.forEach(function (e) { host.pairs[pairKey(e.cls, e.name)] = 1; });
       host.winners = Array.isArray(o.winners) ? o.winners : [];
       host.brokerIdx = Number(o.brokerIdx) || 0;
       return true;
@@ -2976,16 +2959,13 @@ var qrcode = function() {
   function publishResult() {
     publishHost({ k: 'result', room: host.room, winners: host.winners, total: host.entries.length, at: Date.now() }, true);
   }
-  // 公共中转不一定支持“保留消息”，开奖结果会重复广播一小段时间，
-  // 让掉线后重连、或稍晚才打开页面的手机也能收到结果。
-  var hostResultTimer = null;
   function stopResultLoop() {
-    if (hostResultTimer) { clearInterval(hostResultTimer); hostResultTimer = null; }
+    if (host.resultTimer) { clearInterval(host.resultTimer); host.resultTimer = null; }
   }
   function startResultLoop(times) {
     stopResultLoop();
     var left = times;
-    hostResultTimer = setInterval(function () {
+    host.resultTimer = setInterval(function () {
       if (host.phase !== 'done' || left <= 0) { stopResultLoop(); return; }
       left--;
       publishResult();
@@ -3013,20 +2993,16 @@ var qrcode = function() {
           return mqttConnect(CONFIG.BROKERS[idx], 'wlh-' + rnd(10, IDCHAR), {
             online: function (m) {
               host.brokerIdx = idx;
-              setPill(byId('hConn'), 'online', '已连接');
               try { m.subscribe(host.topic); } catch (e) {}
               publishCurrent();
             },
-            offline: function () { setPill(byId('hConn'), 'reconnecting', '重连中'); },
+            offline: function () {},
             message: hostOnMessage
           });
         });
       })((start + i) % n);
     }
-    return p.then(function (m) {
-      host.mqtt = m;
-      setPill(byId('hConn'), 'online', '已连接');
-    });
+    return p.then(function (m) { host.mqtt = m; });
   }
 
   function hostOnMessage(topic, payload) {
@@ -3037,28 +3013,15 @@ var qrcode = function() {
     if (msg.k !== 'join') return;
     if (host.phase !== 'running') return;
     if (Date.now() > host.closesAt) return;
-    var ent = resolveEntry(msg.cls, msg.teacher);
+    var ent = resolveEntry(msg.cls, msg.name);
     if (!ent) { publishAck(msg.uid, false, 'invalid'); return; }
-    var pk = pairKey(ent.cls, ent.teacher);
+    var pk = pairKey(ent.cls, ent.name);
     if (host.pairs[pk]) { publishAck(msg.uid, true, 'duplicate'); return; }
     host.pairs[pk] = 1;
-    host.entries.push({ cls: ent.cls, teacher: ent.teacher, at: Date.now() });
+    host.entries.push({ cls: ent.cls, name: ent.name, at: Date.now() });
     publishAck(msg.uid, true, 'ok');
-    renderHostEntries();
-    saveHost();
-  }
-
-  function renderHostEntries() {
-    var list = byId('hList');
-    list.innerHTML = '';
-    host.entries.forEach(function (e) {
-      var c = document.createElement('span');
-      c.className = 'chip';
-      c.textContent = e.cls + ' · ' + e.teacher;
-      list.appendChild(c);
-    });
     byId('hCount').textContent = host.entries.length;
-    list.scrollTop = list.scrollHeight;
+    saveHost();
   }
 
   function renderClock(leftMs) {
@@ -3067,16 +3030,10 @@ var qrcode = function() {
     byId('hBar').style.width = pct.toFixed(1) + '%';
   }
 
-  function showJoinUrl(url) {
-    var el = byId('hJoinUrl');
-    el.dataset.raw = url;
-    try { el.textContent = decodeURI(url); } catch (e) { el.textContent = url; }
-  }
-
   function drawQr(text) {
-    if (typeof qrcode !== 'function') { toast('二维码组件加载失败'); return; }
-    var margin = 4;                       // 静区：至少 4 个模块，保证好扫
-    var qr = qrcode(0, 'M');              // 自动选择版本，容错等级 M
+    if (typeof qrcode !== 'function') { toast('二维码加载失败'); return; }
+    var margin = 4;
+    var qr = qrcode(0, 'M');
     qr.addData(text);
     qr.make();
     var n = qr.getModuleCount();
@@ -3115,26 +3072,23 @@ var qrcode = function() {
     if (host.phase === 'connecting' || host.phase === 'running') return;
     stopHostTicker();
     if (host.rollTimer) { clearInterval(host.rollTimer); host.rollTimer = null; }
-    host.phase = 'connecting';
     stopResultLoop();
+    host.phase = 'connecting';
     host.room = rnd(8, ALPHA);
     host.startAt = 0; host.deadline = 0; host.closesAt = 0;
     host.entries = []; host.pairs = Object.create(null); host.winners = [];
     host.lastStateAt = 0;
-    setPill(byId('hConn'), 'connecting', '连接中');
+    byId('hCount').textContent = '0';
     showHostPanels(['hRun']);
     byId('hRunLoading').hidden = false;
     byId('hRunMain').hidden = true;
     byId('hQrMask').hidden = true;
-    renderHostEntries();
     hostConnect().then(function () {
       host.startAt = Date.now();
       host.deadline = host.startAt + CONFIG.ROUND_MS;
       host.closesAt = host.deadline + CONFIG.GRACE_MS;
       host.phase = 'running';
-      var url = joinUrl(host.room, host.startAt, CONFIG.ROUND_MS, host.brokerIdx);
-      drawQr(url);
-      showJoinUrl(url);
+      drawQr(joinUrl(host.room, host.startAt, CONFIG.ROUND_MS, host.brokerIdx));
       byId('hRunLoading').hidden = true;
       byId('hRunMain').hidden = false;
       renderClock(CONFIG.ROUND_MS);
@@ -3144,8 +3098,7 @@ var qrcode = function() {
     }).catch(function () {
       host.phase = 'idle';
       showHostPanels(['hIdle']);
-      setPill(byId('hConn'), 'offline', '连接失败');
-      toast('无法连接中转服务器，请检查网络后重试');
+      toast('无法连接，请检查网络');
     });
   }
 
@@ -3181,7 +3134,7 @@ var qrcode = function() {
       var el = byId('hRollName');
       if (host.entries.length) {
         var e = host.entries[randomInt(host.entries.length)];
-        el.textContent = e.cls + ' · ' + e.teacher;
+        el.textContent = e.name;
       } else {
         el.textContent = '—';
       }
@@ -3195,7 +3148,7 @@ var qrcode = function() {
     for (var i = 0; i < n; i++) {
       var j = i + randomInt(arr.length - i);
       var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-      out.push({ cls: arr[i].cls, teacher: arr[i].teacher });
+      out.push({ cls: arr[i].cls, name: arr[i].name });
     }
     return out;
   }
@@ -3219,7 +3172,7 @@ var qrcode = function() {
     if (!host.winners.length) {
       var p = document.createElement('div');
       p.className = 'win-empty';
-      p.textContent = host.entries.length ? '本轮没有有效登记' : '本轮无人登记';
+      p.textContent = '无人参与';
       box.appendChild(p);
     } else {
       host.winners.forEach(function (w) {
@@ -3227,10 +3180,10 @@ var qrcode = function() {
         card.className = 'win-card';
         var name = document.createElement('div');
         name.className = 'win-name';
-        name.textContent = w.teacher;
+        name.textContent = w.name;
         var sub = document.createElement('div');
         sub.className = 'win-sub';
-        sub.textContent = w.cls + ' · 班主任';
+        sub.textContent = w.cls + '班';
         card.appendChild(name);
         card.appendChild(sub);
         box.appendChild(card);
@@ -3241,13 +3194,9 @@ var qrcode = function() {
   }
 
   function initHost() {
-    document.title = CONFIG.TITLE + ' · 主持端';
-    byId('hTitle').textContent = CONFIG.TITLE;
-    var sec = Math.round(CONFIG.ROUND_MS / 1000);
-    byId('hIdleSec').textContent = sec;
-    byId('hIdleSec2').textContent = sec;
-    byId('hSec').textContent = sec;
-    byId('hFileWarn').hidden = !(location.protocol === 'file:' && !CONFIG.PUBLIC_URL);
+    document.title = CONFIG.TITLE;
+    byId('hSec').textContent = Math.round(CONFIG.ROUND_MS / 1000);
+    if (location.protocol === 'file:' && !CONFIG.PUBLIC_URL) toast('请通过网址打开本页');
 
     byId('hStart').addEventListener('click', startRound);
     byId('hAgain').addEventListener('click', startRound);
@@ -3258,18 +3207,9 @@ var qrcode = function() {
         document.exitFullscreen().catch(function () {});
       }
     });
-    byId('hCopy').addEventListener('click', function () {
-      var url = byId('hJoinUrl').dataset.raw || byId('hJoinUrl').textContent;
-      if (!url) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { toast('登记链接已复制'); }, function () { toast('复制失败，请手动选择链接复制'); });
-      } else {
-        toast('浏览器不支持自动复制，请手动复制链接');
-      }
-    });
 
     if (loadHost()) resumeHost();
-    else { showHostPanels(['hIdle']); setPill(byId('hConn'), 'idle', '待开始'); }
+    else showHostPanels(['hIdle']);
   }
 
   function resumeHost() {
@@ -3278,13 +3218,11 @@ var qrcode = function() {
       showHostPanels(['hRun']);
       byId('hRunLoading').hidden = true;
       byId('hRunMain').hidden = false;
-      var url = joinUrl(host.room, host.startAt, CONFIG.ROUND_MS, host.brokerIdx);
-      drawQr(url);
-      showJoinUrl(url);
+      drawQr(joinUrl(host.room, host.startAt, CONFIG.ROUND_MS, host.brokerIdx));
       byId('hQrMask').hidden = Date.now() < host.closesAt;
-      renderHostEntries();
+      byId('hCount').textContent = host.entries.length;
       renderClock(Math.max(0, host.deadline - Date.now()));
-      hostConnect().catch(function () { toast('连接中转服务器失败，正在重试…'); });
+      hostConnect().catch(function () { toast('无法连接，请检查网络'); });
       if (Date.now() >= host.closesAt) closeHost();
       else startHostTicker();
     } else if (host.phase === 'revealing') {
@@ -3299,7 +3237,7 @@ var qrcode = function() {
     }
   }
 
-  /* ===================== ④ 参与者端 ===================== */
+  /* ===================== 参与者端 ===================== */
 
   var join = {
     room: '', startAt: 0, dur: 0, brokerIdx: 0,
@@ -3310,12 +3248,7 @@ var qrcode = function() {
   };
 
   function joinHostNow() { return Date.now() + (join.offset || 0); }
-
-  function showJoinError(msg) {
-    var el = byId('jErr');
-    el.textContent = msg;
-    el.hidden = false;
-  }
+  function showJoinError(msg) { var el = byId('jErr'); el.textContent = msg; el.hidden = false; }
   function hideJoinError() { byId('jErr').hidden = true; }
 
   function showJoinWaiting() {
@@ -3325,7 +3258,6 @@ var qrcode = function() {
     byId('jResult').hidden = true;
     byId('jTimer').hidden = false;
   }
-
   function stopRetry() {
     if (join.retryTimer) { clearTimeout(join.retryTimer); join.retryTimer = null; }
   }
@@ -3336,8 +3268,7 @@ var qrcode = function() {
     if (join.mqtt && join.mqtt.connected) {
       var msg = {
         k: 'join', room: join.room, uid: join.uid,
-        cls: join.entry.cls, teacher: join.entry.teacher,
-        ts: Date.now()
+        cls: join.entry.cls, name: join.entry.name, ts: Date.now()
       };
       ok = join.mqtt.publish(join.topic, JSON.stringify(msg));
     }
@@ -3347,8 +3278,8 @@ var qrcode = function() {
       join.phase = 'form';
       var btn = byId('jBtn');
       btn.disabled = false;
-      btn.textContent = '提交登记，参与抽奖';
-      showJoinError('提交失败，请检查网络后重试');
+      btn.textContent = '登记';
+      showJoinError('提交失败，请重试');
       return;
     }
     stopRetry();
@@ -3361,17 +3292,12 @@ var qrcode = function() {
   function onJoinClosed() {
     if (join.phase === 'done') return;
     stopRetry();
-    if (join.phase === 'waiting') {
-      var s = byId('jOkSub');
-      if (s) s.textContent = '本轮已截止，正在揭晓中奖结果…';
-    } else {
-      join.phase = 'closed';
-      byId('jForm').hidden = true;
-      byId('jOk').hidden = true;
-      byId('jClosed').hidden = false;
-      byId('jResult').hidden = true;
-      byId('jTimer').hidden = true;
-    }
+    join.phase = 'closed';
+    byId('jForm').hidden = true;
+    byId('jOk').hidden = true;
+    byId('jClosed').hidden = false;
+    byId('jResult').hidden = true;
+    byId('jTimer').hidden = true;
   }
 
   function showJoinResult(msg) {
@@ -3387,34 +3313,29 @@ var qrcode = function() {
     var winners = Array.isArray(msg.winners) ? msg.winners : [];
     var title = document.createElement('div');
     title.className = 'jres-title';
-    title.textContent = '本轮中奖班主任';
+    title.textContent = '中奖结果';
     box.appendChild(title);
     if (!winners.length) {
       var e = document.createElement('div');
       e.className = 'jres-empty';
-      e.textContent = '本轮没有有效登记';
+      e.textContent = '无人参与';
       box.appendChild(e);
     } else {
       winners.forEach(function (w) {
-        var mine = !!(join.entry && join.entry.cls === w.cls && join.entry.teacher === w.teacher);
+        var mine = !!(join.entry && join.entry.cls === w.cls && join.entry.name === w.name);
         var card = document.createElement('div');
         card.className = 'jres-card' + (mine ? ' mine' : '');
         var n = document.createElement('div');
         n.className = 'jres-name';
-        n.textContent = w.teacher;
+        n.textContent = w.name;
         var s = document.createElement('div');
         s.className = 'jres-sub';
-        s.textContent = w.cls + ' · 班主任' + (mine ? ' · 你们班班主任中奖啦！' : '');
+        s.textContent = w.cls + '班' + (mine ? ' · 恭喜中奖' : '');
         card.appendChild(n);
         card.appendChild(s);
         box.appendChild(card);
       });
     }
-    var foot = document.createElement('div');
-    foot.className = 'jres-foot';
-    foot.textContent = '感谢参与 · 本轮共 ' + (msg.total || 0) + ' 位班主任参与';
-    box.appendChild(foot);
-    byId('jFoot').textContent = '信息仅用于核验参与资格';
   }
 
   function joinOnMessage(topic, payload) {
@@ -3448,8 +3369,8 @@ var qrcode = function() {
         join.phase = 'form';
         var btn = byId('jBtn');
         btn.disabled = false;
-        btn.textContent = '提交登记，参与抽奖';
-        showJoinError('信息校验未通过，无法参与抽奖');
+        btn.textContent = '登记';
+        showJoinError('班级或名字不正确');
       }
       return;
     }
@@ -3470,11 +3391,7 @@ var qrcode = function() {
     }
     if (!join.hasState && join.phase !== 'done' && join.connectedAt &&
         Date.now() - join.connectedAt > 3000 && Date.now() > join.startAt + join.dur + 9000) {
-      if (join.phase === 'form') onJoinClosed();
-      else if (join.phase === 'waiting') {
-        var s = byId('jOkSub');
-        if (s) s.textContent = '本轮已结束，请扫描新一轮二维码';
-      }
+      if (join.phase === 'form' || join.phase === 'waiting') onJoinClosed();
     }
   }
 
@@ -3482,40 +3399,33 @@ var qrcode = function() {
     var url = CONFIG.BROKERS[join.brokerIdx % CONFIG.BROKERS.length];
     if (!url) return;
     if (join.mqtt) { try { join.mqtt.close(); } catch (e) {} join.mqtt = null; }
-    setPill(byId('jConn'), 'connecting', '连接中');
     mqttConnect(url, 'wlj-' + rnd(10, IDCHAR), {
       online: function (m) {
         join.mqtt = m;
         if (!join.topic) join.topic = CONFIG.TOPIC_PREFIX + '/' + join.room;
         try { m.subscribe(join.topic); } catch (e) {}
         if (!join.connectedAt) join.connectedAt = Date.now();
-        setPill(byId('jConn'), 'online', '已连接');
         if (join.phase === 'sending' && !join.acked) sendJoin();
       },
-      offline: function () { setPill(byId('jConn'), 'reconnecting', '重连中'); },
+      offline: function () {},
       message: joinOnMessage
     }).catch(function () {
-      setPill(byId('jConn'), 'offline', '连接失败');
       setTimeout(connectJoin, 4000);
     });
   }
 
   function bindJoinEvents() {
-    byId('jCls').addEventListener('change', function () {
-      hideJoinError();
-    });
-    byId('jTeacher').addEventListener('input', function () {
-      hideJoinError();
-    });
+    byId('jCls').addEventListener('input', hideJoinError);
+    byId('jName').addEventListener('input', hideJoinError);
     byId('jForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (join.phase !== 'form') return;
       var cls = byId('jCls').value;
-      var teacher = byId('jTeacher').value;
-      if (!cls) { showJoinError('请选择班级'); return; }
-      if (!teacher.trim()) { showJoinError('请填写班主任姓名'); return; }
-      var ent = resolveEntry(cls, teacher);
-      if (!ent) { showJoinError('班级与班主任姓名不匹配，无法参与抽奖'); return; }
+      var name = byId('jName').value;
+      if (!cls.trim()) { showJoinError('请填写班级'); return; }
+      if (!name.trim()) { showJoinError('请填写名字'); return; }
+      var ent = resolveEntry(cls, name);
+      if (!ent) { showJoinError('班级或名字不正确'); return; }
       hideJoinError();
       join.entry = ent;
       join.phase = 'sending';
@@ -3535,23 +3445,13 @@ var qrcode = function() {
     join.dur = Number(params.get('d') || 0) || CONFIG.ROUND_MS;
     join.brokerIdx = Math.max(0, Number(params.get('b') || 0) || 0);
 
-    byId('jSub').textContent = '扫码登记 · 限时 ' + Math.round(join.dur / 1000) + ' 秒';
-
     if (!join.room || !join.startAt) {
       byId('jInvalid').hidden = false;
       byId('jForm').hidden = true;
       byId('jTimer').hidden = true;
-      byId('jFoot').hidden = true;
       return;
     }
 
-    var sel = byId('jCls');
-    Object.keys(WHITELIST).forEach(function (k) {
-      var o = document.createElement('option');
-      o.value = k;
-      o.textContent = k;
-      sel.appendChild(o);
-    });
     var already = false;
     try { already = localStorage.getItem('wl_joined_' + join.room) === '1'; } catch (e) {}
     if (already) { join.phase = 'waiting'; showJoinWaiting(); }
@@ -3562,7 +3462,7 @@ var qrcode = function() {
     connectJoin();
   }
 
-  /* ===================== ⑤ 启动 ===================== */
+  /* ===================== 启动 ===================== */
 
   var route = getRoute();
   if (route.mode === 'join') {

@@ -50,15 +50,36 @@ body{
 .btn.block{width:100%}
 
 .screen{max-width:1080px;margin:0 auto;padding:20px 22px 48px}
-#host.screen{display:flex;flex-direction:column;min-height:100vh}
-#host > .panel{margin-top:auto;margin-bottom:auto;width:100%}
+#host.screen{display:flex;flex-direction:column;min-height:100vh;position:relative}
+#host > .panel{margin-top:auto;margin-bottom:auto;width:100%;position:relative;z-index:2}
 #join.screen{max-width:520px;padding:22px 16px 48px}
-.iconbtn{position:fixed;top:14px;right:16px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:18px;cursor:pointer;display:grid;place-items:center;z-index:5;font-family:inherit}
+.iconbtn{position:fixed;top:14px;right:16px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:18px;cursor:pointer;display:grid;place-items:center;z-index:6;font-family:inherit}
 
 .panel{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(120,0,10,.18));border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 90px rgba(40,0,0,.45);backdrop-filter:blur(10px)}
 .panel.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
-.htitle{margin:14px 0 6px;text-align:center;font-size:clamp(30px,6.6vh,64px);line-height:1.12;letter-spacing:.1em;font-weight:900;color:var(--gold);text-shadow:0 10px 40px rgba(255,209,102,.4),0 2px 0 rgba(120,0,0,.55)}
-#hIdle{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;padding:10px}
+.htitle{position:relative;z-index:2;margin:14px 0 6px;text-align:center;font-size:clamp(30px,6.6vh,64px);line-height:1.12;letter-spacing:.1em;font-weight:900;
+  background:linear-gradient(100deg,#ffe9a8 12%,#ffd15c 30%,#fff6d6 48%,#ffc94d 66%,#ffe9a8 84%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 26px rgba(255,200,90,.45));animation:shine 4.5s linear infinite}
+@keyframes shine{from{background-position:220% 0}to{background-position:-20% 0}}
+.ornament{position:relative;z-index:2;text-align:center;color:var(--gold);opacity:.85;font-size:clamp(14px,2vh,20px);letter-spacing:.4em;margin-bottom:6px;text-shadow:0 4px 18px rgba(255,200,90,.4)}
+#hIdle{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;padding:10px;position:relative}
+#hIdle::before{content:"";position:absolute;left:50%;top:50%;width:min(120vh,940px);aspect-ratio:1;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg, rgba(255,220,130,.16) 0deg 5deg, transparent 5deg 16deg);
+  border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.55) 38%,transparent 70%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.55) 38%,transparent 70%);
+  animation:spinSlow 28s linear infinite;pointer-events:none;z-index:-1}
+@keyframes spinSlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.glowbtn{font-size:clamp(24px,4vh,36px);padding:26px 86px;border-radius:999px;position:relative;z-index:2;animation:pulseGlow 1.8s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,214,107,.55),0 18px 44px rgba(255,160,60,.38)}50%{box-shadow:0 0 0 24px rgba(255,214,107,0),0 18px 58px rgba(255,180,80,.52)}}
+
+.decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.lantern{position:absolute;top:-6px;font-size:clamp(46px,9vh,90px);line-height:1;transform-origin:50% 0;animation:swing 3.8s ease-in-out infinite;filter:drop-shadow(0 12px 26px rgba(255,190,90,.5));user-select:none}
+.lantern.l1{left:5vw}
+.lantern.l2{right:5vw;animation-delay:-1.6s}
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.sparkles{position:absolute;inset:0}
+.sparkles span{position:absolute;bottom:-12px;color:#ffe08a;opacity:0;animation:rise linear infinite;text-shadow:0 0 12px rgba(255,210,120,.8);will-change:transform,opacity}
+@keyframes rise{0%{transform:translateY(0) scale(.5);opacity:0}12%{opacity:.95}100%{transform:translateY(-112vh) scale(1.15) rotate(180deg);opacity:0}}
 
 .run-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
 @media (max-width:820px){.run-grid{grid-template-columns:1fr;gap:22px}}
@@ -122,10 +143,18 @@ body{
 
 <div id="host" class="screen" hidden>
   <button id="hFull" class="iconbtn" type="button" title="全屏" aria-label="全屏">⛶</button>
+
+  <div id="hDecor" class="decor" hidden>
+    <span class="lantern l1">🏮</span>
+    <span class="lantern l2">🏮</span>
+    <div id="hSparkles" class="sparkles"></div>
+  </div>
+
   <h1 class="htitle" id="hTitleEl">元旦晚会教师抽奖</h1>
+  <div class="ornament" id="hOrn">✦　❖　✦</div>
 
   <section id="hIdle" class="panel center" hidden>
-    <button id="hStart" class="btn primary xl" type="button">开始抽奖</button>
+    <button id="hStart" class="btn primary xl glowbtn" type="button">开始抽奖</button>
   </section>
 
   <section id="hRun" class="panel" hidden>
@@ -136,7 +165,7 @@ body{
         <div id="hQrMask" class="qr-mask" hidden><span>已截止</span></div>
       </div>
       <div class="run-info">
-        <div class="cd"><span id="hSec" class="sec">90</span><span class="sec-unit">秒后开奖</span></div>
+        <div class="cd"><span id="hSec" class="sec">60</span><span class="sec-unit">秒后开奖</span></div>
         <div class="bar"><div id="hBar" class="bar-fill"></div></div>
         <div class="stat">已登记 <b id="hCount">0</b> 人</div>
       </div>
@@ -162,11 +191,8 @@ body{
     </div>
 
     <form id="jForm" class="jform" novalidate>
-      <label class="fld" for="jCls">班级
-        <input id="jCls" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="填写班级数字" autocomplete="off">
-      </label>
-      <label class="fld" for="jName">班主任姓名
-        <input id="jName" type="text" maxlength="20" placeholder="填写班主任姓名" autocomplete="off">
+      <label class="fld" for="jName">姓名
+        <input id="jName" type="text" maxlength="20" placeholder="填写姓名" autocomplete="off">
       </label>
       <div id="jErr" class="jerr" hidden></div>
       <button id="jBtn" class="btn primary block lg" type="submit">登记</button>
@@ -2694,70 +2720,239 @@ var qrcode = function() {
 
   /* ===================== 配置区 ===================== */
 
-  // 抽奖名单（班主任）：班级数字 => 班主任姓名，共 56 人（来自 2027抽奖名单.xlsx 的“高二/高三/高一班主任”三张表）
-  var WHITELIST = {
-    '2401': '杨福华',
-    '2402': '何光照',
-    '2403': '雷真民',
-    '2404': '蒋业腾',
-    '2405': '蒋振武',
-    '2406': '管玉良',
-    '2407': '吴翔',
-    '2408': '罗仁方',
-    '2409': '袁尧',
-    '2410': '伍剑兰',
-    '2411': '刘长久',
-    '2412': '曾宜春',
-    '2413': '徐秀娟',
-    '2414': '肖鹰',
-    '2415': '唐小伟',
-    '2416': '谢佳灵',
-    '2417': '刘坤',
-    '2418': '周倩',
-    '2419': '黎金叶',
-    '2420': '夏豪杰',
-    '2501': '刘斐',
-    '2502': '赵米纳',
-    '2503': '颜小龙',
-    '2504': '杨帆',
-    '2505': '尹凡',
-    '2506': '毛海萍',
-    '2507': '李志',
-    '2508': '陈清明',
-    '2509': '蒋宁',
-    '2510': '孟庆蕾',
-    '2511': '王倩',
-    '2512': '毛文秀',
-    '2513': '张若连',
-    '2514': '唐海雄',
-    '2515': '唐佳慧',
-    '2516': '杨潇',
-    '2517': '袁康',
-    '2518': '马顺聪',
-    '2601': '吕数子',
-    '2602': '蒋大春',
-    '2603': '徐峰',
-    '2604': '刘新瑞',
-    '2605': '黎永健',
-    '2606': '周路军',
-    '2607': '张阿豪',
-    '2608': '屈缨婷',
-    '2609': '郭自新',
-    '2610': '赵小林',
-    '2611': '刘义华',
-    '2612': '阮林漪',
-    '2613': '杨章超',
-    '2614': '彭俊杰',
-    '2615': '何军',
-    '2616': '刘建红',
-    '2617': '戴雨洁',
-    '2618': '张志强'
-  };
-  var WHITELIST_COUNT = 56;
+  // 抽奖名单（姓名）：来自《邵阳二中学26下职教师电话簿》共 225 人
+  var WHITELIST = [
+    '易昌山',
+    '雷真民',
+    '银卓林',
+    '许琴',
+    '李冬霞',
+    '黎金叶',
+    '谢涛',
+    '郭自新',
+    '刘坤',
+    '吕缓',
+    '杨福华',
+    '唐佳慧',
+    '简欧',
+    '周华',
+    '毛海萍',
+    '黎宇',
+    '邓健',
+    '夏豪杰',
+    '易佳佳',
+    '周雯',
+    '刘虎祥',
+    '曾泽华',
+    '肖鹰',
+    '肖文婷',
+    '蒋颖',
+    '刘海梅',
+    '黄慧芳',
+    '刘浪舟',
+    '伍剑兰',
+    '唐自力',
+    '王倩',
+    '曾宜春',
+    '刘桂长',
+    '吕玉龙',
+    '徐秀娟',
+    '王芸芸',
+    '陈文军',
+    '黎永健',
+    '刘海燕',
+    '黄祖叶',
+    '刘义华',
+    '陆易',
+    '唐羽洁',
+    '刘叶婷',
+    '徐烨',
+    '蒋志龙',
+    '邓解放',
+    '黎昱',
+    '黎良彦',
+    '管玉良',
+    '李佳维',
+    '肖健飞',
+    '廖丹丹',
+    '邹樱芝',
+    '赵米纳',
+    '尹凡',
+    '唐滢洁',
+    '王检凤',
+    '蒋晓君',
+    '唐泓菲',
+    '易婕妤',
+    '徐辉',
+    '伍美娥',
+    '谭嫦娥',
+    '黄健',
+    '周路军',
+    '彭俊杰',
+    '唐明亮',
+    '洪洁',
+    '唐文华',
+    '谢丽群',
+    '李运莲',
+    '陈敏',
+    '肖亚风',
+    '邓海平',
+    '唐升仁',
+    '段巍',
+    '唐小梅',
+    '李浩然',
+    '段海漂',
+    '刘永勇',
+    '罗仁方',
+    '刘建鹏',
+    '蒋子晔',
+    '唐升超',
+    '姚文静',
+    '杨耀明',
+    '陈梅英',
+    '吕苗',
+    '屈缨婷',
+    '刘学军',
+    '周茜',
+    '陈正秀',
+    '吴翔',
+    '赵小林',
+    '黄颖',
+    '杨金莲',
+    '周小军',
+    '胡珊',
+    '刘斐',
+    '刘奇玉',
+    '何莫轻',
+    '谢文斌',
+    '曾红娟',
+    '邓勇',
+    '刘世情',
+    '乐玲玲',
+    '唐文松',
+    '刘群喜',
+    '马顺聪',
+    '黎雯',
+    '肖岚岚',
+    '阮林漪',
+    '颜小龙',
+    '林丽',
+    '谢佳灵',
+    '周芬',
+    '唐翩翩',
+    '艾小康',
+    '刘志凌',
+    '颜晓燕',
+    '何光照',
+    '毛文秀',
+    '杨赞扬',
+    '邓益军',
+    '许艳兰',
+    '李翠松',
+    '邓牧野',
+    '张若连',
+    '蒋业军',
+    '吴蒲英',
+    '王四雪',
+    '周倩',
+    '袁康',
+    '刘东明',
+    '莫艳阳',
+    '吕志刚',
+    '蒋大春',
+    '王莉露',
+    '刘智伟',
+    '陈清明',
+    '刘霞',
+    '吕娟华',
+    '杨友良',
+    '朱永红',
+    '朱怀玉',
+    '杨潇',
+    '陈明',
+    '刘宏杰',
+    '徐瑛',
+    '艾文武',
+    '唐小伟',
+    '杨艺丽',
+    '张志强',
+    '杨帆',
+    '黎文武',
+    '颜立新',
+    '王美玲',
+    '朱湘华',
+    '马遥',
+    '何军',
+    '肖悦',
+    '郭耀军',
+    '吴武忠',
+    '许卫东',
+    '肖平平',
+    '陈佩',
+    '林欢',
+    '温蓝玉',
+    '唐海雄',
+    '杨应雄',
+    '陈助军',
+    '吴爱勇',
+    '阮露',
+    '李淑平',
+    '刘林苗',
+    '刘晓玲',
+    '周波',
+    '刘长久',
+    '徐峰',
+    '苏佩瑶',
+    '沈轶凡',
+    '蒋海梅',
+    '袁尧',
+    '李玥',
+    '杨永芳',
+    '蒋振武',
+    '戴玉洁',
+    '刘欢欢',
+    '刘小凤',
+    '蒋远翔',
+    '莫玉叶',
+    '朱敏',
+    '刘桂梅',
+    '周煜梓',
+    '吕阳阳',
+    '刘建勋',
+    '邓超鸿',
+    '蒋宁',
+    '刘新瑞',
+    '刘建红',
+    '陈昭君',
+    '段佩琼',
+    '肖琴霞',
+    '曾颖',
+    '孟庆蕾',
+    '蒋文轩',
+    '蒋东茂',
+    '朱文胜',
+    '李志',
+    '郑丽',
+    '李林秀',
+    '李小凤',
+    '李友军',
+    '蒋业腾',
+    '肖晨曦',
+    '邓玉',
+    '杨小花',
+    '杨章超',
+    '王成龙',
+    '赵小艳',
+    '张阿豪',
+    '岳兰',
+    '吕数子',
+    '汪金花'
+  ];
+  var WHITELIST_COUNT = 225;
 
   var CONFIG = {
     TITLE: '元旦晚会教师抽奖',
-    ROUND_MS: 90 * 1000,      // 二维码有效期：90 秒
+    ROUND_MS: 60 * 1000,      // 二维码有效期：60 秒
     GRACE_MS: 900,            // 截止后给在途消息的余量（毫秒）
     WINNER_COUNT: 1,          // 中奖人数
     // 中转服务器（MQTT over WebSocket）。主持人和所有手机必须能访问同一台。
@@ -2799,22 +2994,15 @@ var qrcode = function() {
     } while (x >= limit);
     return x % n;
   }
-  function normClass(v) {
-    var s = String(v == null ? '' : v).replace(/[\s\u3000]+/g, '');
-    s = s.replace(/[０-９]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); });
-    s = s.replace(/班$/, '');
-    return s;
-  }
   function normName(v) { return String(v == null ? '' : v).replace(/[\s\u3000]+/g, '').replace(/老师$/, ''); }
-  function pairKey(cls, name) { return cls + '|' + name; }
+  var NAME_SET = Object.create(null);
+  (typeof WHITELIST !== 'undefined' ? WHITELIST : []).forEach(function (n) { NAME_SET[normName(n)] = n; });
 
-  // 校验“班级 + 名字”，与名单一致返回规范条目，否则返回 null
-  function resolveEntry(cls, name) {
-    var c = normClass(cls), n = normName(name);
-    if (!/^\d{4}$/.test(c)) return null;
-    if (!Object.prototype.hasOwnProperty.call(WHITELIST, c)) return null;
-    if (normName(WHITELIST[c]) !== n) return null;
-    return { cls: c, name: WHITELIST[c] };
+  // 校验姓名，与名单一致返回规范姓名，否则返回 null
+  function resolveName(name) {
+    var n = normName(name);
+    if (!n) return null;
+    return NAME_SET[n] || null;
   }
 
   function getUid() {
@@ -2900,7 +3088,7 @@ var qrcode = function() {
 
   /* ===================== 主持端 ===================== */
 
-  var HOST_STORE = 'wl_host_round_v2';
+  var HOST_STORE = 'wl_host_round_v3';
   var host = {
     phase: 'idle',
     room: '',
@@ -2916,6 +3104,9 @@ var qrcode = function() {
     ['hIdle', 'hRun', 'hReveal'].forEach(function (id) {
       byId(id).hidden = ids.indexOf(id) === -1;
     });
+    var idle = ids.indexOf('hIdle') !== -1;
+    byId('hDecor').hidden = !idle;
+    byId('hOrn').hidden = !idle;
   }
 
   function saveHost() {
@@ -2941,7 +3132,7 @@ var qrcode = function() {
       host.closesAt = Number(o.closesAt) || 0;
       host.entries = Array.isArray(o.entries) ? o.entries : [];
       host.pairs = Object.create(null);
-      host.entries.forEach(function (e) { host.pairs[pairKey(e.cls, e.name)] = 1; });
+      host.entries.forEach(function (e) { host.pairs[e.name] = 1; });
       host.winners = Array.isArray(o.winners) ? o.winners : [];
       host.brokerIdx = Number(o.brokerIdx) || 0;
       return true;
@@ -3020,12 +3211,11 @@ var qrcode = function() {
     if (msg.k !== 'join') return;
     if (host.phase !== 'running') return;
     if (Date.now() > host.closesAt) return;
-    var ent = resolveEntry(msg.cls, msg.name);
-    if (!ent) { publishAck(msg.uid, false, 'invalid'); return; }
-    var pk = pairKey(ent.cls, ent.name);
-    if (host.pairs[pk]) { publishAck(msg.uid, true, 'duplicate'); return; }
-    host.pairs[pk] = 1;
-    host.entries.push({ cls: ent.cls, name: ent.name, at: Date.now() });
+    var nm = resolveName(msg.name);
+    if (!nm) { publishAck(msg.uid, false, 'invalid'); return; }
+    if (host.pairs[nm]) { publishAck(msg.uid, true, 'duplicate'); return; }
+    host.pairs[nm] = 1;
+    host.entries.push({ name: nm, at: Date.now() });
     publishAck(msg.uid, true, 'ok');
     byId('hCount').textContent = host.entries.length;
     saveHost();
@@ -3155,7 +3345,7 @@ var qrcode = function() {
     for (var i = 0; i < n; i++) {
       var j = i + randomInt(arr.length - i);
       var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-      out.push({ cls: arr[i].cls, name: arr[i].name });
+      out.push({ name: arr[i].name });
     }
     return out;
   }
@@ -3188,11 +3378,7 @@ var qrcode = function() {
         var name = document.createElement('div');
         name.className = 'win-name';
         name.textContent = w.name;
-        var sub = document.createElement('div');
-        sub.className = 'win-sub';
-        sub.textContent = w.cls + '班';
         card.appendChild(name);
-        card.appendChild(sub);
         box.appendChild(card);
       });
     }
@@ -3200,10 +3386,26 @@ var qrcode = function() {
     confetti();
   }
 
+  function buildSparkles() {
+    var box = byId('hSparkles');
+    if (!box || box.childNodes.length) return;
+    var chars = ['✦', '✧', '·', '✶', '✷'];
+    for (var i = 0; i < 28; i++) {
+      var s = document.createElement('span');
+      s.textContent = chars[i % chars.length];
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.fontSize = (10 + Math.random() * 16) + 'px';
+      s.style.animationDuration = (7 + Math.random() * 9) + 's';
+      s.style.animationDelay = (-Math.random() * 14) + 's';
+      box.appendChild(s);
+    }
+  }
+
   function initHost() {
     document.title = CONFIG.TITLE;
     byId('hTitleEl').textContent = CONFIG.TITLE;
     byId('hSec').textContent = Math.round(CONFIG.ROUND_MS / 1000);
+    buildSparkles();
     if (location.protocol === 'file:' && !CONFIG.PUBLIC_URL) toast('请通过网址打开本页');
 
     byId('hStart').addEventListener('click', startRound);
@@ -3276,7 +3478,7 @@ var qrcode = function() {
     if (join.mqtt && join.mqtt.connected) {
       var msg = {
         k: 'join', room: join.room, uid: join.uid,
-        cls: join.entry.cls, name: join.entry.name, ts: Date.now()
+        name: join.entry, ts: Date.now()
       };
       ok = join.mqtt.publish(join.topic, JSON.stringify(msg));
     }
@@ -3330,17 +3532,19 @@ var qrcode = function() {
       box.appendChild(e);
     } else {
       winners.forEach(function (w) {
-        var mine = !!(join.entry && join.entry.cls === w.cls && join.entry.name === w.name);
+        var mine = !!(join.entry && join.entry === w.name);
         var card = document.createElement('div');
         card.className = 'jres-card' + (mine ? ' mine' : '');
         var n = document.createElement('div');
         n.className = 'jres-name';
         n.textContent = w.name;
-        var s = document.createElement('div');
-        s.className = 'jres-sub';
-        s.textContent = w.cls + '班' + (mine ? ' · 恭喜中奖' : '');
         card.appendChild(n);
-        card.appendChild(s);
+        if (mine) {
+          var s = document.createElement('div');
+          s.className = 'jres-sub';
+          s.textContent = '恭喜中奖';
+          card.appendChild(s);
+        }
         box.appendChild(card);
       });
     }
@@ -3378,7 +3582,7 @@ var qrcode = function() {
         var btn = byId('jBtn');
         btn.disabled = false;
         btn.textContent = '登记';
-        showJoinError('班级或姓名不正确');
+        showJoinError('姓名不在名单中');
       }
       return;
     }
@@ -3423,17 +3627,14 @@ var qrcode = function() {
   }
 
   function bindJoinEvents() {
-    byId('jCls').addEventListener('input', hideJoinError);
     byId('jName').addEventListener('input', hideJoinError);
     byId('jForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (join.phase !== 'form') return;
-      var cls = byId('jCls').value;
       var name = byId('jName').value;
-      if (!cls.trim()) { showJoinError('请填写班级'); return; }
-      if (!name.trim()) { showJoinError('请填写名字'); return; }
-      var ent = resolveEntry(cls, name);
-      if (!ent) { showJoinError('班级或姓名不正确'); return; }
+      if (!name.trim()) { showJoinError('请填写姓名'); return; }
+      var ent = resolveName(name);
+      if (!ent) { showJoinError('姓名不在名单中'); return; }
       hideJoinError();
       join.entry = ent;
       join.phase = 'sending';

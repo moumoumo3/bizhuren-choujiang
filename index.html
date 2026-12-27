@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b00e1b">
-<title>抽奖</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>元旦晚会教师抽奖</title>
 <style>
 :root{
   color-scheme:dark;
@@ -55,7 +57,8 @@ body{
 
 .panel{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(120,0,10,.18));border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 30px 90px rgba(40,0,0,.45);backdrop-filter:blur(10px)}
 .panel.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
-.title{margin:6px 0 0;font-size:clamp(40px,8vh,72px);line-height:1.1;letter-spacing:.06em;font-weight:900;color:var(--gold);text-shadow:0 10px 40px rgba(255,209,102,.35)}
+.htitle{margin:14px 0 6px;text-align:center;font-size:clamp(30px,6.6vh,64px);line-height:1.12;letter-spacing:.1em;font-weight:900;color:var(--gold);text-shadow:0 10px 40px rgba(255,209,102,.4),0 2px 0 rgba(120,0,0,.55)}
+#hIdle{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;padding:10px}
 
 .run-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
 @media (max-width:820px){.run-grid{grid-template-columns:1fr;gap:22px}}
@@ -119,9 +122,9 @@ body{
 
 <div id="host" class="screen" hidden>
   <button id="hFull" class="iconbtn" type="button" title="全屏" aria-label="全屏">⛶</button>
+  <h1 class="htitle" id="hTitleEl">元旦晚会教师抽奖</h1>
 
   <section id="hIdle" class="panel center" hidden>
-    <h1 class="title">抽奖</h1>
     <button id="hStart" class="btn primary xl" type="button">开始抽奖</button>
   </section>
 
@@ -162,8 +165,8 @@ body{
       <label class="fld" for="jCls">班级
         <input id="jCls" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="填写班级数字" autocomplete="off">
       </label>
-      <label class="fld" for="jName">名字
-        <input id="jName" type="text" maxlength="20" placeholder="填写名字" autocomplete="off">
+      <label class="fld" for="jName">班主任姓名
+        <input id="jName" type="text" maxlength="20" placeholder="填写班主任姓名" autocomplete="off">
       </label>
       <div id="jErr" class="jerr" hidden></div>
       <button id="jBtn" class="btn primary block lg" type="submit">登记</button>
@@ -2753,7 +2756,7 @@ var qrcode = function() {
   var WHITELIST_COUNT = 56;
 
   var CONFIG = {
-    TITLE: '抽奖',
+    TITLE: '元旦晚会教师抽奖',
     ROUND_MS: 90 * 1000,      // 二维码有效期：90 秒
     GRACE_MS: 900,            // 截止后给在途消息的余量（毫秒）
     WINNER_COUNT: 1,          // 中奖人数
@@ -2829,7 +2832,8 @@ var qrcode = function() {
     return location.href.split('#')[0].split('?')[0];
   }
   function joinUrl(room, startAt, durMs, brokerIdx) {
-    return baseUrl() + '#/join?room=' + encodeURIComponent(room) + '&s=' + startAt + '&d=' + durMs + '&b=' + brokerIdx;
+    // 带一个每轮都不同的 v 参数，避免手机/微信缓存到旧页面
+    return baseUrl() + '?v=' + Date.now() + '#/join?room=' + encodeURIComponent(room) + '&s=' + startAt + '&d=' + durMs + '&b=' + brokerIdx;
   }
   function getRoute() {
     var h = location.hash || '';
@@ -3198,6 +3202,7 @@ var qrcode = function() {
 
   function initHost() {
     document.title = CONFIG.TITLE;
+    byId('hTitleEl').textContent = CONFIG.TITLE;
     byId('hSec').textContent = Math.round(CONFIG.ROUND_MS / 1000);
     if (location.protocol === 'file:' && !CONFIG.PUBLIC_URL) toast('请通过网址打开本页');
 
@@ -3373,7 +3378,7 @@ var qrcode = function() {
         var btn = byId('jBtn');
         btn.disabled = false;
         btn.textContent = '登记';
-        showJoinError('班级或名字不正确');
+        showJoinError('班级或姓名不正确');
       }
       return;
     }
@@ -3428,7 +3433,7 @@ var qrcode = function() {
       if (!cls.trim()) { showJoinError('请填写班级'); return; }
       if (!name.trim()) { showJoinError('请填写名字'); return; }
       var ent = resolveEntry(cls, name);
-      if (!ent) { showJoinError('班级或名字不正确'); return; }
+      if (!ent) { showJoinError('班级或姓名不正确'); return; }
       hideJoinError();
       join.entry = ent;
       join.phase = 'sending';
